@@ -14,11 +14,13 @@ build/
 *.log
 npm-debug.log*
 
-# Testing
-coverage/
-
 # Cache
 .vite/
+coverage/
+
+# IDE
+.vscode/
+.idea/
 
 # OS files
 .DS_Store
