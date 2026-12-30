@@ -13,6 +13,7 @@ async function validate(req , res, next){
     next()
 }
 
+// register validation
 
 export const registerValidation = [
   body('name')
@@ -37,4 +38,28 @@ export const registerValidation = [
     .withMessage('Password must be at least 6 characters long'),
 
     validate
+]
+
+
+// login validation
+
+export const loginValidation = [
+ body('email')
+    .trim()
+    .notEmpty()
+    .withMessage('Email is required')
+    .isEmail()
+    .withMessage('Please provide a valid email address')
+    .normalizeEmail(),
+
+
+      body('password')
+    .notEmpty()
+    .withMessage('Password is required')
+    .isLength({ min: 4 })
+    .withMessage('Password must be at least 6 characters long'),
+
+    validate
+
+
 ]

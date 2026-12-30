@@ -5,6 +5,8 @@ import jwt from "jsonwebtoken"
 import {Config} from "../config/config.js"
 
 
+// registration controller
+
 export const registerUser = async (req , res) => { 
 
 try{
@@ -67,5 +69,64 @@ try{
 
 
 
+
+}
+
+// login controller
+
+
+export const loginUser = async (req , res) => {
+
+ try{
+   const {email , password} = req.body;
+
+    const isUserExists = await userModel.findOne({email : email}).select("+password")
+
+    if(!isUserExists){
+        return res.status(401).json({
+            success : false,
+            message : "invalid email or password"
+        })
+    }
+       
+    const isPasswordValid = await bcrypt.compare(password , isUserExists.password)
+
+    if(!isPasswordValid){
+        return res.status(401).json({
+            success : false,
+            message : "invalid email or password"
+        })
+    }
+
+    const token = jwt.sign(
+        {id : isUserExists._id},
+        Config.JWT_SECRET,
+        {expiresIn : "8h"}
+    )
+
+    res.cookie("token" , token , {
+        httpOnly : true,
+        secure : process.env.NODE_ENV === "production",
+        sameSite : "lax",
+        maxAge : 8 * 60 * 60 * 1000,
+    })
+
+
+    return res.status(200).json({
+        success : true,
+        message : "user logged in successfully",
+        user : {
+            name : isUserExists.name,
+            email : isUserExists.email
+
+        }
+    })
+
+ }catch(err){
+    return res.status(500).json({
+        success : false,
+    message: "Internal server error"
+    })
+ }
 
 }
