@@ -31,6 +31,13 @@ A full-stack multi-vendor e-commerce marketplace built using the MERN stack. The
 - Fetch authenticated user details.
 - User logout.
 
+### Seller Management
+
+- Seller application submission.
+- Duplicate application prevention
+- Rejected application re-submission
+- Seller application status tracking
+
 ## API Endpoints
 
 Base URL: `/api/auth`
