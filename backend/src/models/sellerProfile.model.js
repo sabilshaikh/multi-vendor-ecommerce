@@ -27,7 +27,13 @@ const sellerSchema = new mongoose.Schema({
         enum : ["pending" , "approved" , "rejected"],
         default : "pending"
 
+    },
+
+    rejectionReason : {
+        type : String,
+        default : null
     }
+
 },{timestamps : true})
 
 const sellerModel = mongoose.model("SellerProfile" , sellerSchema)

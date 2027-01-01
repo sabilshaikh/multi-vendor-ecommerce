@@ -1,5 +1,8 @@
 import userModel from "../models/user.model.js";
 import sellerModel from "../models/sellerProfile.model.js";
+
+// apply for seller controller
+
 export const applySeller = async (req, res) => {
   try {
     const { storeName, description } = req.body;
@@ -107,3 +110,4 @@ return res.status(201).json({
     });
   }
 };
+

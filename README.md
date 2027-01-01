@@ -37,7 +37,7 @@ A full-stack multi-vendor e-commerce marketplace built using the MERN stack. The
 - Duplicate application prevention
 - Rejected application re-submission
 - Seller application status tracking
-
+- Seller approval/rejection
 ## API Endpoints
 
 Base URL: `/api/auth`
@@ -48,6 +48,7 @@ Base URL: `/api/auth`
 | POST | `/login` | Login an existing user |
 | GET | `/getme` | Get authenticated user details |
 | POST | `/logout` | Logout user |
+
 
 ## Project Structure
 
